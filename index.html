@@ -66,7 +66,10 @@
                     <h2>+HIT COUNTER</h2>
                     <div class="widget-slot" id="hitcounter-slot"></div>
                     <h2>+TIME FOR ANT</h2>
-                    <div class="widget-slot" id="clock-slot"></div>
+                    <div id="ant-clock">
+                        <span id="ant-time">--:--</span>
+                        <span id="ant-zone">CST</span>
+                    </div>
                 </div>
 
                 <div class="box" id="status-box">
@@ -286,6 +289,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
     <script src="antsresources/js/bitfeature.js"></script>
+    <script src="antsresources/js/clockfeature.js"></script>
     <script>
         (() => {
             const toggle = document.getElementById("mobile-menu-toggle");
