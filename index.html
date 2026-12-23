@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="antsresources/css/main_9.css">
     <link rel="stylesheet" href="antsresources/css/bitfeature.css">
     <!-- Wide 3-column desktop layout (test). Only applies above 920px wide; remove this line to go back. -->
-    <link rel="stylesheet" href="antsresources/css/widelayout.css?v=2">
+    <link rel="stylesheet" href="antsresources/css/widelayout.css?v=3">
     <link rel="icon" href="antsresources/favicon.ico">
     <meta name="author" content="antolvs">
     <meta name="darkreader-lock">
@@ -59,6 +59,34 @@
             <div id="lefttd">
                 <div class="box" id="avatar-box">
                     <img src="antsresources/images/antolvs.png" id="avatar-img" alt="antolvs">
+                    <script>
+                        // Random avatar: a different picture on every load or refresh.
+                        (function () {
+                            var avatars = [
+                                "antsresources/images/antolvs.png",
+                                "antsresources/images/avatars/rblxicon.png",
+                                "antsresources/images/avatars/samicon.jpg",
+                            ];
+                            var img = document.getElementById("avatar-img");
+                            if (avatars.length < 2) return;
+
+                            // Don't show the same picture twice in a row.
+                            var last = -1;
+                            try { last = +localStorage.lastAvatar; } catch (e) {}
+                            var pick;
+                            do {
+                                pick = Math.floor(Math.random() * avatars.length);
+                            } while (pick === last);
+                            try { localStorage.lastAvatar = pick; } catch (e) {}
+
+                            // If a picture fails to load, go back to the original.
+                            img.onerror = function () {
+                                img.onerror = null;
+                                img.src = avatars[0];
+                            };
+                            img.src = avatars[pick];
+                        })();
+                    </script>
                     <span id="avatar-alias">BRANESCAN</span>
                 </div>
 
@@ -217,21 +245,6 @@
     <div id="bit-holder"></div>
     <div id="bit-caption">BIT · ASK A QUESTION AND CLICK!</div>
 </div>
-
-
-<!-- TWITTER STATUS STUFF
-    <div class="box" style="margin-top:5px">
-    <div id="pre-tweet">
-        <b>♢ Current status</b>:<br>
-        <span id="tweet">
-            <a target="_blank" href="https://twitter.com/calabiiyau"><img src="antsresources/images/dimdenpfp.jpg" width="32" height="32" id="tweet-avatar"></a>
-            <a style="text-decoration:none" target="_blank" href="https://twitter.com/dimden"><b id="tweet-author">dimden</b> <span style="color:white">•</span> <span id="tweet-date" style="color:#bfbfbf">1 day ago</span></a>
-            <br>
-            <span id="tweet-text">breathe in fresh autumn air</span>
-        </span>
-    </div>
-</div>
--->
 
 <!-- MOON STUFF MOON STUFF MOON STUFF MOON STUFF
     <div class="box centerbox" style="margin-top: 10px;">

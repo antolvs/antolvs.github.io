@@ -80,6 +80,7 @@
         width: 100%;
         height: auto;
         aspect-ratio: 1 / 1;
+        object-fit: cover; /* non-square pictures get cropped instead of stretched */
         box-sizing: border-box;
         border: 1px solid rgb(41, 124, 92);
     }
