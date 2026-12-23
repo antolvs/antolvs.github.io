@@ -575,14 +575,6 @@ h3 {
     opacity: 0.3;
     height: 200px;
 }
-#rain-canvas {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: -2;
-    opacity: 0.55;
-}
-
 #pre-yw {
     width: 180px;
     height: 172px;
@@ -698,13 +690,6 @@ marquee * {
     text-shadow: none;
 }
 
-#rain-div {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-}
-
 #webtiles-iframe {
     border: 2px solid #383838;
     border-radius: 4px;
@@ -722,18 +707,6 @@ marquee * {
 #webtiles-container p {
     margin: 0;
     margin-bottom: 10px;
-}
-
-@keyframes snow {
-    0% {background-position: 0px 0px, 0px 0px, 0px 0px;}
-    50% {background-position: 5000px 5000px, 1000px 2000px, -1000px 1500px;}
-    100% {background-position: 5000px 10000px, 2000px 4000px, -1000px 3000px;}
-}
-
-@-webkit-keyframes snow {
-    0% {background-position: 0px 0px, 0px 0px, 0px 0px;}
-    50% {background-position: 5000px 5000px, 1000px 2000px, -1000px 1500px;}
-    100% {background-position: 5000px 10000px, 2000px 4000px, -1000px 3000px;}
 }
 
 @media screen and (max-width: 920px) {

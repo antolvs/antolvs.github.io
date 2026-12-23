@@ -1,0 +1,128 @@
+/*
+ * Wide 3-column layout for the main page (test).
+ *
+ * Only index.html loads this file, so the other pages are untouched.
+ * Everything that changes the layout sits inside the min-width: 921px query,
+ * so mobile / portrait (920px and below, the breakpoint main_9.css already
+ * uses) looks exactly the same as before.
+ *
+ * To go back to the old layout: remove the <link> to this file in index.html.
+ */
+
+/* New desktop-only pieces stay hidden on mobile. */
+#lefttd,
+#randombox {
+    display: none;
+}
+
+@media screen and (min-width: 921px) {
+    /* ---------- Overall width ---------- */
+    #container {
+        width: min(1150px, calc(100% - 16px));
+        font-size: 18px; /* was the browser default 16px: +2 */
+    }
+
+    #main-layout {
+        justify-content: center;
+    }
+
+    /* ---------- Columns ---------- */
+    #lefttd {
+        display: block;
+        width: 225px;
+        flex-shrink: 0;
+    }
+
+    #maintd {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #menutd {
+        width: 225px;
+    }
+
+    /* ---------- Center column order ---------- */
+    /* Welcome, Blog, marquee, Random box, banner, Projects */
+    #mainbox         { order: 1; }
+    #blogbox         { order: 2; }
+    #welcome-marquee { order: 3; }
+    #randombox       { order: 4; display: block; }
+    #projects-banner { order: 5; }
+    #projectsbox     { order: 6; }
+
+    /* The avatar moves to the left column, so hide the copy in the welcome box. */
+    #mainbox #antolvsgif,
+    #mainbox #ant-id {
+        display: none;
+    }
+
+    #projects-banner {
+        margin: 10px 5px 0;
+    }
+    #projects-banner img {
+        display: block;
+        width: 100%;
+        max-width: 800px;
+        height: auto;
+    }
+
+    /* ---------- Left column boxes ---------- */
+    #avatar-box {
+        padding: 10px;
+        text-align: center;
+    }
+    #avatar-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        box-sizing: border-box;
+        border: 1px solid rgb(41, 124, 92);
+    }
+    #avatar-alias {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+        color: #f84791;
+        letter-spacing: 1px;
+    }
+
+    /* Smaller than the other box titles so they fit the narrow column on one line. */
+    #lefttd .box h2 {
+        font-size: 15px;
+        white-space: nowrap;
+    }
+    #lefttd .box {
+        margin-bottom: 10px;
+    }
+
+    /* Empty spaces reserved for the widgets that will go here later. */
+    .widget-slot {
+        margin: 8px 0 12px;
+        border: 1px dashed #2f2f2f;
+        border-radius: 3px;
+    }
+    .widget-slot:last-child {
+        margin-bottom: 0;
+    }
+    #hitcounter-slot  { height: 40px; }
+    #clock-slot       { height: 56px; }
+    #statuscafe-slot  { height: 70px; }
+    #ad-slot          { height: 180px; }
+
+    /* ---------- +2 on the few things with a fixed size ---------- */
+    #new-photos {
+        font-size: 15px;
+    }
+    #bit-caption {
+        font-size: 11px;
+        letter-spacing: 0.5px; /* keeps it on one line at the bigger size */
+    }
+    #songname {
+        width: 125px;
+    }
+}

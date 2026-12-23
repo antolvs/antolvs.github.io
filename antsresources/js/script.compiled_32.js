@@ -728,22 +728,6 @@ if (!isSlow) {
           return a + b;
         }, 0) / 25
       );
-      if (lp < 30) {
-        try {
-          if (!rainStopped) {
-            rainStopped = true;
-            stopRain();
-            document.getElementById("debug").innerText =
-              "Slow device, disabled rain";
-            document.getElementById("debug").textContent =
-              "Slow device, disabled rain";
-            setTimeout(function () {
-              document.getElementById("debug").innerText = "";
-              document.getElementById("debug").textContent = "";
-            }, 5000);
-          }
-        } catch (e) {}
-      }
       if (lp < 28) {
         clearInterval(perf);
         document.getElementById("debug").innerText =
@@ -1145,7 +1129,6 @@ if (!isSlow)
             ".status-ok{color:#ff6f6f!important;text-shadow:0 0 20px #fd3636!important}\n                    h2, a, .chat-name, #hotel {\n                        transition: 0.3s;\n                        color: red !important;\n                    }\n                    #bg {\n                        filter: hue-rotate(145deg);\n                        animation-name: redfade;\n                        animation-duration: 3s;\n                        animation-iteration-count: infinite;\n                    }\n                    #logo {\n                        filter: hue-rotate(192deg);\n                        transition: 0.3s;\n                    }\n                    #dimdengif {\n                        transition: 0.3s;\n                        filter: brightness(0.1) grayscale(1);\n                    }\n                    .moon-icon {\n                        transition: 0.3s;\n                        filter: hue-rotate(295deg);\n                    }\n                    #pre-ad, #projects-banner img, #pre-moon, #buttons-misc, #buttons-sites, #my-button {\n                        transition: 0.3s;\n                        filter: grayscale(1);\n                    }\n                    #pre-hit {\n                        transition: 0.3s;\n                        filter: hue-rotate(232deg);\n                    }\n                    @keyframes redfade {\n                        0% { backdrop-filter: hue-rotate(145deg) }\n                        50% { backdrop-filter: hue-rotate(145deg) brightness(0.4) }\n                        100% { backdrop-filter: hue-rotate(145deg) }\n                    }\n                    #doom-canvas {\n                        position: sticky !important;\n                        margin-top: -1050px;\n                        transition: 0.5s;\n                        height: unset !important;\n                    }\n                ";
         }, 9500);
       };
-      stopRain();
     } else if (
       text.endsWith("gravity") &&
       document.activeElement !== document.getElementById("message")
@@ -1153,7 +1136,6 @@ if (!isSlow)
       var script = document.createElement("script");
       script.src = "/js/gravity.js";
       document.body.appendChild(script);
-      stopRain();
     }
   };
 
@@ -1420,36 +1402,6 @@ document.getElementById("mewo").onclick = function () {
   mewoSound.play();
 };
 
-// duplicate buttons couple of times to remove spaces
-if (!navigator.userAgent.includes("PaleMoon")) {
-  // stupid ass pale moon doesnt support marquee
-  var miscButtons = document.getElementById("buttons-misc");
-  var siteButtons = document.getElementById("buttons-sites");
-  Array.from(miscButtons.children).forEach(function (e) {
-    var newButton = e.cloneNode(true);
-    miscButtons.appendChild(newButton);
-  });
-  Array.from(siteButtons.children).forEach(function (e) {
-    var newButton = e.cloneNode(true);
-    if (newButton.href === "https://melankorin.net/") {
-      newButton.children[0].src =
-        "https://melankorin.net/assets/img/buttons/button-2.gif";
-    } else if (newButton.href === "https://dokodemo.neocities.org/") {
-      newButton.children[0].src =
-        "https://dokode.moe/media/mine/88x31/dokodemobutton2.gif";
-    } else if (newButton.href === "https://melps.neocities.org/") {
-      newButton.children[0].src = "https://melps.neocities.org/limk2.jpg";
-    } else if (newButton.href === "https://cinni.net/") {
-      newButton.children[0].src = "https://cinni.net/images/cinni_button.2.png";
-    }
-    siteButtons.appendChild(newButton);
-  });
-} else {
-  document.getElementById("cool-sites").hidden = true;
-  document.getElementById("buttons-misc").hidden = true;
-  document.getElementById("buttons-sites").hidden = true;
-}
-
 // brimstone
 var mirror = false;
 var bgm;
@@ -1467,7 +1419,6 @@ document.getElementById("mute").onclick = function () {
 };
 document.getElementById("brimstone").onclick = function () {
   if (mirror) return;
-  stopRain();
   mirror = true;
   bgm = new Audio("/sounds/YES.mp3");
   bgm.loop = true;
@@ -1505,10 +1456,6 @@ document.getElementById("brimstone").onclick = function () {
           document.getElementById("pre-banner").style.filter = "brightness(0)";
           document.getElementById("pre-moon").style.filter = "brightness(0)";
           document.getElementById("pre-hit").style.filter = "brightness(0)";
-          document.getElementById("buttons-misc").style.filter =
-            "brightness(0)";
-          document.getElementById("buttons-sites").style.filter =
-            "brightness(0)";
           document.getElementById("dimdengif").style.filter = "brightness(0)";
           document.getElementById("projects-banner").style.filter =
             "brightness(0)";
@@ -1631,53 +1578,6 @@ mutechat.addEventListener("change", function () {
     localStorage.mutechat = 1;
   } else {
     delete localStorage.mutechat;
-  }
-});
-var muterain = document.getElementById("muterain");
-muterain.checked = localStorage.muterain === "1";
-muterain.addEventListener("change", function () {
-  if (muterain.checked) {
-    localStorage.muterain = 1;
-    if (window.isSnowSeason) {
-      snowBgm.pause();
-    } else {
-      rainBgm.pause();
-      if (thunderBgm) thunderBgm.pause();
-    }
-  } else {
-    delete localStorage.muterain;
-    if (window.isSnowSeason) {
-      if (localStorage.disablerain != "1") snowBgm.play();
-    } else {
-      rainBgm.play();
-      if (thunderBgm) thunderBgm.play();
-    }
-  }
-});
-var disablerain = document.getElementById("disablerain");
-disablerain.checked = localStorage.disablerain === "1";
-disablerain.addEventListener("change", function () {
-  if (disablerain.checked) {
-    localStorage.disablerain = 1;
-    rainStopped = true;
-    let c = document.getElementById("rain-canvas");
-    let ctx = c.getContext("2d");
-    ctx.clearRect(0, 0, c.width, c.height);
-    rainBgm.pause();
-    if (thunderBgm) thunderBgm.pause();
-    snowBgm.pause();
-    document.getElementById("snow").hidden = true;
-  } else {
-    delete localStorage.disablerain;
-    rainStopped = false;
-    if (window.isSnowSeason) {
-      document.getElementById("snow").hidden = false;
-      if (localStorage.muterain != "1") snowBgm.play();
-    } else {
-      document.getElementById("snow").hidden = true;
-      if (localStorage.muterain != "1") rainBgm.play();
-    }
-    if (typeof updateRain === "function") updateRain();
   }
 });
 var hidecursors = document.getElementById("hidecursors");

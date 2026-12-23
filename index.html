@@ -4,6 +4,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="antsresources/css/main_9.css">
     <link rel="stylesheet" href="antsresources/css/bitfeature.css">
+    <!-- Wide 3-column desktop layout (test). Only applies above 920px wide; remove this line to go back. -->
+    <link rel="stylesheet" href="antsresources/css/widelayout.css">
     <link rel="icon" href="antsresources/favicon.ico">
     <meta name="author" content="antolvs">
     <meta name="darkreader-lock">
@@ -49,15 +51,40 @@
     <div id="container">
         <a href="/" id="logo-link">
             <div id="logo">
-                <img src="antsresources/images/letters/logo.png" class="letter la rain-hitbox" style="margin-right: -5px;" id="logo-d">
+                <img src="antsresources/images/letters/logo.png" class="letter la" style="margin-right: -5px;" id="logo-d">
             </div>
         </a>
         <div id="main-layout">
+            <!-- LEFT COLUMN (wide desktop layout only, hidden on mobile) -->
+            <div id="lefttd">
+                <div class="box" id="avatar-box">
+                    <img src="antsresources/images/antolvs.png" id="avatar-img" alt="antolvs">
+                    <span id="avatar-alias">BRANESCAN</span>
+                </div>
+
+                <div class="box" id="hit-time-box">
+                    <h2>+HIT COUNTER</h2>
+                    <div class="widget-slot" id="hitcounter-slot"></div>
+                    <h2>+TIME FOR ANT</h2>
+                    <div class="widget-slot" id="clock-slot"></div>
+                </div>
+
+                <div class="box" id="status-box">
+                    <h2>+STATUS</h2>
+                    <div class="widget-slot" id="statuscafe-slot"></div>
+                </div>
+
+                <div class="box" id="ad-box">
+                    <h2>+AD BOX</h2>
+                    <div class="widget-slot" id="ad-slot"></div>
+                </div>
+            </div>
+
             <!-- MAIN -->
-            <div id="maintd" class="rain-hitbox">
+            <div id="maintd">
                 
 <div id="cursors"></div>
-<div class="box rain-hitbox" id="mainbox">
+<div class="box" id="mainbox">
     <h2 style="display:inline">+Welcome to ANTOLVS.COM!</h2><br>
     <img src="antsresources/images/antolvs.png" id="antolvsgif">
     <div id="ant-id">
@@ -83,19 +110,26 @@
         <li>I created the world-famous <a target="_blank" href="https://www.youtube.com/watch?v=hJY5jgO6HAc">McDonald's ambience</a> used in every skit/meme</li>
     </ul>
 </div>
-<div style="margin-top:10px">
+<div style="margin-top:10px" id="welcome-marquee">
     <marquee onmouseover="this.stop();" onmouseout="this.start();">
         <span style="color:white">WELCOME TO THE GRAND OPENING OF ANTOLVS.COM</a> ::
         <span>NOW IN COLOR!</span>
     </span></marquee>
 </div>
 
-<div class="box" style="margin-top: 10px">
+<div class="box" style="margin-top: 10px" id="blogbox">
     <a href="/blog"><h2 style="display:inline">+Blog</h2></a>
     <br><br>
-    
+
     <span class="blog-arrow">-</span><b><a href="/blog/10_7_2026.html">I AM ANTOLVS</a></b>&nbsp;&nbsp;—&nbsp;&nbsp;Introductions and Directions<br>
-    
+
+</div>
+
+<!-- RANDOM BOX (wide desktop layout only, hidden on mobile) -->
+<div class="box" id="randombox" style="margin-top: 10px">
+    <h2 style="display:inline">+Random Box</h2>
+    <br><br>
+    Filler text lorem ipsum.
 </div>
 
 <div id="projects-banner">
@@ -104,9 +138,9 @@
     </a>
 </div>
 
-<div class="box rain-hitbox" style="margin-top: 10px;">
+<div class="box" style="margin-top: 10px;" id="projectsbox">
     <!-- neat banner on left side of projects
-    <img class="rain-hitbox" id="meow-link" src="antsresources/images/meow_knob.png" alt="meow">
+    <img id="meow-link" src="antsresources/images/meow_knob.png" alt="meow">
     -->
     <h2 style="display:inline">+Projects</h2>
     <br><br>
@@ -133,7 +167,7 @@
             <!-- MENU -->
             <div id="menutd" style="max-width: 225px">
                 
-    <div class="box rain-hitbox" id="linksdiv">
+    <div class="box" id="linksdiv">
     <h2 style="display:inline">+CONCEPTS</h2>
     <br><br>
     <a class="navlink" href="/index.html" id="home-link">✩ Home</a><br>
@@ -145,7 +179,7 @@
     <a class="navlink" href="/cards.html">✩ Cards</a><span id="newphotos"></span><br>
 </div>
 
-    <div class="box rain-hitbox" id="socialsdiv" style="margin-top: 10px;">
+    <div class="box" id="socialsdiv" style="margin-top: 10px;">
     <h2 style="display:inline">+SOCIALS</h2>
     <br><br>
     <a class="navlink" target="_blank" href="https://www.youtube.com/@branescan">✩ YouTube</a><br>
@@ -173,42 +207,8 @@
     <span id="lastplayed" style="color:gray"></span>
 </div>
 
-    <a class="skip-to" href="#pre-tweet">
-    Skip buttons
-</a>
 
-    <marquee scrollamount="3" loop="infinite" onmouseover="this.stop();" onmouseout="this.start();" id="buttons-misc">
-    <a rel="nofollow" href="https://maggiebradford.carrd.co/" target="_blank"><img src="antsresources/images/buttons/maggie.png"></a>
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <a rel="nofollow" target="_blank" href="#"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <a rel="nofollow" target="_blank" href="#"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-    <img src="antsresources/images/buttons/PLACEHOLDER.png">
-</marquee>
 
-<marquee scrollamount="3" loop="infinite" onmouseover="this.stop();" onmouseout="this.start();" direction="right" id="buttons-sites">
-    <a href="#"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png" alt=""></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png" alt=""></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a> 
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a> 
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a> 
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a> 
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-    <a rel="noopener" href="#" target="_blank"><img src="antsresources/images/buttons/PLACEHOLDER.png"></a>
-</marquee>
 
 <div class="box" id="bit-box">
     <div id="bit-holder"></div>
@@ -276,7 +276,6 @@
         </footer>
         <br>
     </div>
-    <canvas id="rain-canvas"></canvas>
     
     <canvas style="width:100%" id="doom-canvas" width="800" height="350"></canvas>
 
@@ -284,7 +283,6 @@
     <script src="antsresources/js/polyfills.js"></script>
     <script src="antsresources/js/script.compiled_32.js"></script>
 
-    <script src="antsresources/js/rain_8.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
     <script src="antsresources/js/bitfeature.js"></script>
