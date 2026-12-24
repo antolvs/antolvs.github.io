@@ -4,15 +4,27 @@
              image: "antsresources/images/ads/maggiead.png",
              link: "https://maggiebradford.carrd.co/",
              label: "Author Maggie Bradford",
-             description: "A talented writer and author who specializes in stories of loving and caring.",
+             description: "A talented writer and author who specializes in stories of loving and caring. Check out her most recent book, False Start!",
+         },
+         {
+            image: "antsresources/images/ads/daviad.png",
+            link: "https://msha.ke/davionnemusic",
+            label: "DaVionne Music",
+            description: "3x grammy nominated RnB artist. Davi makes beautiful music, check out her latest single \"Can't Do It\" now!"
+         },
+         {
+            image: "antsresources/images/ads/chloead.png",
+            link: "https://beacons.ai/chloewritescifi",
+            label: "Chloe Writes Sci-Fi",
+            description: "Engineer, worldbuilder, and writer. We're going beyond fantasy here. This is science to the max."
          },
     ];
 
     var HEADER = "You are traveling to another dimension...";
     var BUTTON = "Take me there";
-    var ROTATE_MS = 10000;   // switch to another random ad every 10 seconds
-    var FADE_MS = 400;       // popup fade; keep in sync with .ad-modal in adfeature.css
-    var CROSSFADE_MS = 1000; // ad picture fade; keep in sync with .ad-img in adfeature.css
+    var ROTATE_MS = 10000;
+    var FADE_MS = 400;
+    var CROSSFADE_MS = 1000;
 
     var slots = document.querySelectorAll(".ad-slot");
     if (!slots.length || !ADS.length) return;
