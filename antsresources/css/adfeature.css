@@ -7,6 +7,7 @@
     border: none;
 }
 .ad-link {
+    position: relative;
     display: block;
     width: 100%;
     padding: 0;
@@ -23,7 +24,15 @@
     box-sizing: border-box;
     border: 1px solid #383838;
     border-radius: 3px;
-    transition: border-color .15s, box-shadow .15s;
+    transition: border-color .15s, box-shadow .15s, opacity 1s ease; /* 1s = CROSSFADE_MS in adfeature.js */
+}
+/* Every 10 seconds the next ad fades in on top of the current one. */
+.ad-img + .ad-img {
+    position: absolute;
+    inset: 0;
+}
+.ad-img.ad-img-next {
+    opacity: 0;
 }
 .ad-link:hover .ad-img,
 .ad-link:focus-visible .ad-img {

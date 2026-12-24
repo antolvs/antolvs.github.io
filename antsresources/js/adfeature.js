@@ -10,11 +10,14 @@
 
     var HEADER = "You are traveling to another dimension...";
     var BUTTON = "Take me there";
+    var ROTATE_MS = 10000;   // switch to another random ad every 10 seconds
+    var FADE_MS = 400;       // popup fade; keep in sync with .ad-modal in adfeature.css
+    var CROSSFADE_MS = 1000; // ad picture fade; keep in sync with .ad-img in adfeature.css
 
     var slots = document.querySelectorAll(".ad-slot");
     if (!slots.length || !ADS.length) return;
 
-    var ad = ADS[Math.floor(Math.random() * ADS.length)];
+    var current = Math.floor(Math.random() * ADS.length);
 
     function el(tag, className, text) {
         var n = document.createElement(tag);
@@ -40,19 +43,24 @@
 
     var row = el("div", "ad-modal-row");
     var text = el("div", "ad-modal-text");
-    var desc = el("p", "ad-modal-desc", ad.description || "");
+    var desc = el("p", "ad-modal-desc");
     var go = el("a", "ad-modal-go", BUTTON);
-    go.href = ad.link;
     text.append(desc, go);
 
     var mImg = el("img", "ad-modal-img");
-    mImg.src = ad.image;
-    mImg.alt = ad.label || "";
 
     row.append(mImg, text);
     card.append(closeBtn, title, row);
     modal.appendChild(card);
     document.body.appendChild(modal);
+
+    // Put an ad's picture, description and link into the popup
+    function fillPopup(ad) {
+        desc.textContent = ad.description || "";
+        go.href = ad.link;
+        mImg.src = ad.image;
+        mImg.alt = ad.label || "";
+    }
 
     // Lock page scroll while the popup is open without the page jumping sideways
     function lockScroll() {
@@ -74,12 +82,12 @@
 
     var lastFocus = null;
     var hideTimer = null;
-    var FADE_MS = 400; // keep in sync with the transition in adfeature.css
 
     // The whole popup fades in and out with everything already in place.
-    function openAd(smallImg, opener) {
+    function openAd(opener) {
         lastFocus = opener;
         clearTimeout(hideTimer);
+        fillPopup(ADS[current]); // whichever ad is showing when it's clicked
         modal.hidden = false;
         lockScroll();
         modal.getBoundingClientRect(); // let the browser place it before fading in
@@ -99,22 +107,62 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAd(); });
 
     // adimg
-    for (var i = 0; i < slots.length; i++) {
-        var btn = el("button", "ad-link");
-        btn.type = "button";
-        if (ad.label) btn.title = ad.label;
-        btn.setAttribute("aria-haspopup", "dialog");
-
+    function makeImg(ad) {
         var img = el("img", "ad-img");
         img.src = ad.image;
         img.alt = ad.label || "Ad";
+        return img;
+    }
 
-        btn.appendChild(img);
-        btn.addEventListener("click", (function (b, im) {
-            return function () { openAd(im, b); };
-        })(btn, img));
+    var buttons = [];
+    for (var i = 0; i < slots.length; i++) {
+        var btn = el("button", "ad-link");
+        btn.type = "button";
+        btn.setAttribute("aria-haspopup", "dialog");
+        if (ADS[current].label) btn.title = ADS[current].label;
+        btn.appendChild(makeImg(ADS[current]));
+        btn.addEventListener("click", (function (b) {
+            return function () { openAd(b); };
+        })(btn));
 
         slots[i].appendChild(btn);
         slots[i].classList.add("filled");
+        buttons.push(btn);
     }
+
+    // Every 10 seconds, fade to a different random ad (needs 2 or more ads)
+    if (ADS.length < 2) return;
+
+    function showAd(index) {
+        var ad = ADS[index];
+        current = index;
+        buttons.forEach(function (btn) {
+            var oldImg = btn.querySelector(".ad-img:not(.ad-img-leaving)");
+            var newImg = makeImg(ad);
+            newImg.classList.add("ad-img-next"); // starts invisible, on top of the old one
+            btn.appendChild(newImg);
+            btn.title = ad.label || "";
+            newImg.getBoundingClientRect();
+            newImg.classList.remove("ad-img-next"); // fades in
+            if (oldImg) {
+                oldImg.classList.add("ad-img-leaving");
+                setTimeout(function () { oldImg.remove(); }, CROSSFADE_MS);
+            }
+        });
+    }
+
+    setInterval(function () {
+        // Wait while the page is in the background or the popup is open
+        if (document.hidden || !modal.hidden) return;
+
+        var next;
+        do {
+            next = Math.floor(Math.random() * ADS.length);
+        } while (next === current);
+
+        // Load the next picture first so it never fades in half-loaded
+        var preload = new Image();
+        preload.onload = function () { showAd(next); };
+        preload.src = ADS[next].image;
+    }, ROTATE_MS);
 })();
