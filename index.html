@@ -5,7 +5,8 @@
     <link rel="stylesheet" href="antsresources/css/main_9.css">
     <link rel="stylesheet" href="antsresources/css/bitfeature.css">
     <!-- Wide 3-column desktop layout (test). Only applies above 920px wide; remove this line to go back. -->
-    <link rel="stylesheet" href="antsresources/css/widelayout.css?v=7">
+    <link rel="stylesheet" href="antsresources/css/widelayout.css?v=9">
+    <link rel="stylesheet" href="antsresources/css/adfeature.css?v=2">
     <link rel="icon" href="antsresources/favicon.ico">
     <meta name="author" content="antolvs">
     <meta name="darkreader-lock">
@@ -257,7 +258,8 @@
 </div>
 
 <!-- MOBILE ONLY: copies of the left column's Total Visitors/Time and Ad box,
-     shown in the side menu on mobile. Keep the Ad box in sync with the one above. -->
+     shown in the side menu on mobile. Both ad boxes are filled in from the list
+     in antsresources/js/adfeature.js. -->
 <div class="box side-box mobile-only">
     <h2>+ TOTAL VISITORS</h2>
     <div class="hit-counter">
@@ -348,6 +350,7 @@
     <script src="antsresources/js/bitfeature.js"></script>
     <script src="antsresources/js/clockfeature.js?v=3"></script>
     <script src="antsresources/js/hitcounterfeature.js?v=2"></script>
+    <script src="antsresources/js/adfeature.js?v=3"></script>
     <script>
         (() => {
             const toggle = document.getElementById("mobile-menu-toggle");

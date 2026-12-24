@@ -22,6 +22,8 @@
 .statuscafe-slot { height: 70px; }
 .ad-slot         { height: 180px; }
 
+/* The ad picture and its popup are styled in adfeature.css. */
+
 /* Hit counter (hitcounterfeature.js) and clock (clockfeature.js) */
 .hit-counter,
 .ant-clock {
