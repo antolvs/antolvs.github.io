@@ -110,14 +110,14 @@
     .widget-slot:last-child {
         margin-bottom: 0;
     }
-    #hitcounter-slot  { height: 40px; }
-
-    /* "Time for Ant" clock (filled in by clockfeature.js) */
+    /* Hit counter (filled in by hitcounterfeature.js) */
+    #hit-counter,
     #ant-clock {
         margin: 6px 0 0;
         text-align: center;
         line-height: 1;
     }
+    #hit-count,
     #ant-time {
         display: block;
         font-family: "Digital", monospace;
@@ -126,12 +126,16 @@
         color: var(--link-color);
         text-shadow: var(--green-text-shadow);
     }
+    #hit-label,
     #ant-zone {
         display: block;
         margin-top: 4px;
         font-size: 14px;
         letter-spacing: 3px;
         color: #8a8a8a;
+    }
+    #hit-counter {
+        margin-bottom: 14px;
     }
     #statuscafe-slot  { height: 70px; }
     #ad-slot          { height: 180px; }
