@@ -1,22 +1,74 @@
 /*
- * Wide 3-column layout for the main page (test).
+ * Main page layout: 3 columns on desktop, one column on mobile / portrait.
  *
  * Only index.html loads this file, so the other pages are untouched.
- * Everything that changes the layout sits inside the min-width: 921px query,
- * so mobile / portrait (920px and below, the breakpoint main_9.css already
- * uses) looks exactly the same as before.
- *
- * To go back to the old layout: remove the <link> to this file in index.html.
+ * 921px and wider = desktop, 920px and below = mobile (the same breakpoint
+ * main_9.css already uses).
  */
 
-/* New desktop-only pieces stay hidden on mobile. */
-#lefttd,
-#randombox {
+/* ===================================================================
+ * Widgets (both layouts)
+ * =================================================================== */
+
+/* Empty spaces reserved for the widgets that will go here later. */
+.widget-slot {
+    margin: 8px 0 12px;
+    border: 1px dashed #2f2f2f;
+    border-radius: 3px;
+}
+.widget-slot:last-child {
+    margin-bottom: 0;
+}
+.statuscafe-slot { height: 70px; }
+.ad-slot         { height: 180px; }
+
+/* Hit counter (hitcounterfeature.js) and clock (clockfeature.js) */
+.hit-counter,
+.ant-clock {
+    margin: 6px 0 0;
+    text-align: center;
+    line-height: 1;
+}
+.hit-count,
+.ant-time {
+    display: block;
+    font-family: "Digital", monospace;
+    font-size: 44px;
+    letter-spacing: 2px;
+    color: var(--link-color);
+    text-shadow: var(--green-text-shadow);
+}
+.ant-zone {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #8a8a8a;
+}
+.hit-counter {
+    margin-bottom: 14px;
+}
+
+/* The side menu's copies of the left column boxes only show on mobile. */
+.mobile-only {
     display: none;
 }
 
+/* Welcome-box avatar (mobile): crop non-square pictures instead of squishing them. */
+#antolvsgif {
+    object-fit: cover;
+}
+
+/* Small box titles in the side boxes so they fit on one line. */
+.side-box h2 {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* ===================================================================
+ * Desktop / landscape: 3 columns
+ * =================================================================== */
 @media screen and (min-width: 921px) {
-    /* ---------- Overall width ---------- */
     #container {
         width: min(1150px, calc(100% - 16px));
         font-size: 18px; /* was the browser default 16px: +2 */
@@ -28,7 +80,6 @@
 
     /* ---------- Columns ---------- */
     #lefttd {
-        display: block;
         width: 225px;
         flex-shrink: 0;
     }
@@ -50,7 +101,7 @@
     #mainbox         { order: 1; }
     #blogbox         { order: 2; }
     #welcome-marquee { order: 3; }
-    #randombox       { order: 4; display: block; }
+    #randombox       { order: 4; }
     #projects-banner { order: 5; }
     #projectsbox     { order: 6; }
 
@@ -71,6 +122,9 @@
     }
 
     /* ---------- Left column boxes ---------- */
+    #lefttd .side-box {
+        margin-bottom: 10px;
+    }
     #avatar-box {
         padding: 10px;
         text-align: center;
@@ -92,54 +146,6 @@
         letter-spacing: 1px;
     }
 
-    /* Smaller than the other box titles so they fit the narrow column on one line. */
-    #lefttd .box h2 {
-        font-size: 15px;
-        white-space: nowrap;
-    }
-    #lefttd .box {
-        margin-bottom: 10px;
-    }
-
-    /* Empty spaces reserved for the widgets that will go here later. */
-    .widget-slot {
-        margin: 8px 0 12px;
-        border: 1px dashed #2f2f2f;
-        border-radius: 3px;
-    }
-    .widget-slot:last-child {
-        margin-bottom: 0;
-    }
-    /* Hit counter (filled in by hitcounterfeature.js) */
-    #hit-counter,
-    #ant-clock {
-        margin: 6px 0 0;
-        text-align: center;
-        line-height: 1;
-    }
-    #hit-count,
-    #ant-time {
-        display: block;
-        font-family: "Digital", monospace;
-        font-size: 44px;
-        letter-spacing: 2px;
-        color: var(--link-color);
-        text-shadow: var(--green-text-shadow);
-    }
-    #hit-label,
-    #ant-zone {
-        display: block;
-        margin-top: 4px;
-        font-size: 14px;
-        letter-spacing: 3px;
-        color: #8a8a8a;
-    }
-    #hit-counter {
-        margin-bottom: 14px;
-    }
-    #statuscafe-slot  { height: 70px; }
-    #ad-slot          { height: 180px; }
-
     /* ---------- +2 on the few things with a fixed size ---------- */
     #new-photos {
         font-size: 15px;
@@ -151,4 +157,32 @@
     #songname {
         width: 125px;
     }
+}
+
+/* ===================================================================
+ * Mobile / portrait: one column
+ *   Main column: Welcome, marquee, Blog, Random box, banner, Projects
+ *   Side menu: its own copies of Total Visitors + Time and the Ad box
+ *   (the .mobile-only boxes after Bit in index.html).
+ *   The left column (avatar, Status, etc.) isn't shown on mobile.
+ * =================================================================== */
+@media screen and (max-width: 920px) {
+    #lefttd {
+        display: none;
+    }
+    .mobile-only {
+        display: block;
+    }
+
+    #maintd {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #mainbox         { order: 1; }
+    #welcome-marquee { order: 2; }
+    #blogbox         { order: 3; }
+    #randombox       { order: 4; }
+    #projects-banner { order: 5; }
+    #projectsbox     { order: 6; }
 }

@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="antsresources/css/main_9.css">
     <link rel="stylesheet" href="antsresources/css/bitfeature.css">
     <!-- Wide 3-column desktop layout (test). Only applies above 920px wide; remove this line to go back. -->
-    <link rel="stylesheet" href="antsresources/css/widelayout.css?v=4">
+    <link rel="stylesheet" href="antsresources/css/widelayout.css?v=7">
     <link rel="icon" href="antsresources/favicon.ico">
     <meta name="author" content="antolvs">
     <meta name="darkreader-lock">
@@ -55,66 +55,33 @@
             </div>
         </a>
         <div id="main-layout">
-            <!-- LEFT COLUMN (wide desktop layout only, hidden on mobile) -->
+            <!-- LEFT COLUMN (desktop only; the side menu has its own copies of Total Visitors/Time and the Ad box for mobile) -->
             <div id="lefttd">
-                <div class="box" id="avatar-box">
+                <div class="box side-box" id="avatar-box">
                     <img src="antsresources/images/avatars/antolvs.png" id="avatar-img" alt="antolvs">
-                    <script>
-                        // Random avatar: a different picture on every load or refresh.
-                        // To add one, put the image in antsresources/images/avatars/
-                        // and add its path to this list (square images look best).
-                        (function () {
-                            var avatars = [
-                                "antsresources/images/avatars/antolvs.png",
-                                "antsresources/images/avatars/rblxicon.png",
-                                "antsresources/images/avatars/samicon.jpg",
-                                "antsresources/images/avatars/otxoicon.png",
-                                "antsresources/images/avatars/mmricon.png",
-                            ];
-                            var img = document.getElementById("avatar-img");
-                            if (avatars.length < 2) return;
-
-                            // Don't show the same picture twice in a row.
-                            var last = -1;
-                            try { last = +localStorage.lastAvatar; } catch (e) {}
-                            var pick;
-                            do {
-                                pick = Math.floor(Math.random() * avatars.length);
-                            } while (pick === last);
-                            try { localStorage.lastAvatar = pick; } catch (e) {}
-
-                            // If a picture fails to load, go back to the original.
-                            img.onerror = function () {
-                                img.onerror = null;
-                                img.src = avatars[0];
-                            };
-                            img.src = avatars[pick];
-                        })();
-                    </script>
                     <span id="avatar-alias">BRANESCAN</span>
                 </div>
 
-                <div class="box" id="hit-time-box">
-                    <h2>+HIT COUNTER</h2>
-                    <div id="hit-counter">
-                        <span id="hit-count">-----</span>
-                        <span id="hit-label">VISITORS</span>
+                <div class="box side-box">
+                    <h2>+ TOTAL VISITORS</h2>
+                    <div class="hit-counter">
+                        <span class="hit-count">-----</span>
                     </div>
-                    <h2>+TIME FOR ANT</h2>
-                    <div id="ant-clock">
-                        <span id="ant-time">--:--</span>
-                        <span id="ant-zone">CST</span>
+                    <h2>+ TIME FOR ANT</h2>
+                    <div class="ant-clock">
+                        <span class="ant-time">--:--</span>
+                        <span class="ant-zone">CST</span>
                     </div>
                 </div>
 
-                <div class="box" id="status-box">
+                <div class="box side-box">
                     <h2>+STATUS</h2>
-                    <div class="widget-slot" id="statuscafe-slot"></div>
+                    <div class="widget-slot statuscafe-slot"></div>
                 </div>
 
-                <div class="box" id="ad-box">
+                <div class="box side-box">
                     <h2>+AD BOX</h2>
-                    <div class="widget-slot" id="ad-slot"></div>
+                    <div class="widget-slot ad-slot"></div>
                 </div>
             </div>
 
@@ -125,6 +92,42 @@
 <div class="box" id="mainbox">
     <h2 style="display:inline">+Welcome to ANTOLVS.COM!</h2><br>
     <img src="antsresources/images/avatars/antolvs.png" id="antolvsgif">
+    <script>
+        // Random avatar: a different picture on every load or refresh, used for
+        // both the desktop avatar box and the mobile welcome-box picture.
+        // To add one, put the image in antsresources/images/avatars/
+        // and add its path to this list (square images look best).
+        (function () {
+            var avatars = [
+                "antsresources/images/avatars/antolvs.png",
+                "antsresources/images/avatars/rblxicon.png",
+                "antsresources/images/avatars/samicon.jpg",
+                "antsresources/images/avatars/otxoicon.png",
+                "antsresources/images/avatars/mmricon.png",
+            ];
+            if (avatars.length < 2) return;
+
+            // Don't show the same picture twice in a row.
+            var last = -1;
+            try { last = +localStorage.lastAvatar; } catch (e) {}
+            var pick;
+            do {
+                pick = Math.floor(Math.random() * avatars.length);
+            } while (pick === last);
+            try { localStorage.lastAvatar = pick; } catch (e) {}
+
+            ["avatar-img", "antolvsgif"].forEach(function (id) {
+                var img = document.getElementById(id);
+                if (!img) return;
+                // If a picture fails to load, go back to the original.
+                img.onerror = function () {
+                    img.onerror = null;
+                    img.src = avatars[0];
+                };
+                img.src = avatars[pick];
+            });
+        })();
+    </script>
     <div id="ant-id">
             <span id="alias" style="color:#f84791">BRANESCAN</span>
     </div>
@@ -163,7 +166,7 @@
 
 </div>
 
-<!-- RANDOM BOX (wide desktop layout only, hidden on mobile) -->
+<!-- RANDOM BOX -->
 <div class="box" id="randombox" style="margin-top: 10px">
     <h2 style="display:inline">+Random Box</h2>
     <br><br>
@@ -253,6 +256,25 @@
     <div id="bit-caption">BIT · ASK A QUESTION AND CLICK!</div>
 </div>
 
+<!-- MOBILE ONLY: copies of the left column's Total Visitors/Time and Ad box,
+     shown in the side menu on mobile. Keep the Ad box in sync with the one above. -->
+<div class="box side-box mobile-only">
+    <h2>+ TOTAL VISITORS</h2>
+    <div class="hit-counter">
+        <span class="hit-count">-----</span>
+    </div>
+    <h2>+ TIME FOR ANT</h2>
+    <div class="ant-clock">
+        <span class="ant-time">--:--</span>
+        <span class="ant-zone">CST</span>
+    </div>
+</div>
+
+<div class="box side-box mobile-only">
+    <h2>+AD BOX</h2>
+    <div class="widget-slot ad-slot"></div>
+</div>
+
 
 <!-- TWITTER STATUS STUFF
     <div class="box" style="margin-top:5px">
@@ -324,8 +346,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
     <script src="antsresources/js/bitfeature.js"></script>
-    <script src="antsresources/js/clockfeature.js?v=2"></script>
-    <script src="antsresources/js/hitcounterfeature.js?v=1"></script>
+    <script src="antsresources/js/clockfeature.js?v=3"></script>
+    <script src="antsresources/js/hitcounterfeature.js?v=2"></script>
     <script>
         (() => {
             const toggle = document.getElementById("mobile-menu-toggle");
@@ -354,6 +376,7 @@
             window.addEventListener("resize", () => {
                 if(window.innerWidth > 920) closeMenu();
             });
+
         })();
     </script>
 

@@ -6,8 +6,11 @@
     var COUNTER_URL = "https://hits.antolvs.com/hit";
     var DIGITS = 5; // pads with zeros: 00042
 
-    var countEl = document.getElementById("hit-count");
-    if (!countEl) return;
+    var countEls = document.querySelectorAll(".hit-count");
+    if (!countEls.length) return;
+    function show(text) {
+        for (var i = 0; i < countEls.length; i++) countEls[i].textContent = text;
+    }
 
     var alreadyCounted = false;
     try { alreadyCounted = localStorage.hitCounted === "1"; } catch (e) {}
@@ -20,12 +23,12 @@
         .then(function (data) {
             var text = String(data.count);
             while (text.length < DIGITS) text = "0" + text;
-            countEl.textContent = text;
+            show(text);
             if (!alreadyCounted) {
                 try { localStorage.hitCounted = "1"; } catch (e) {}
             }
         })
         .catch(function () {
-            countEl.textContent = "-----";
+            show("-----");
         });
 })();
