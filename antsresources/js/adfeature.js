@@ -1,11 +1,3 @@
-// To add an ad: put a square image in antsresources/images/ads/ and add an
-// entry below.
-//   image:       the picture
-//   link:        where "Take me there" goes: a full address (https://...)
-//                or a page on your own site (/blog.html)
-//   label:       name of the place (shows on hover, and as the picture's alt text)
-//   description: a sentence or two about where the ad takes people
-// With more than one ad, a random one shows on each visit.
 (function () {
     var ADS = [
          {
