@@ -19,7 +19,6 @@
 .widget-slot:last-child {
     margin-bottom: 0;
 }
-.statuscafe-slot { height: 70px; }
 .ad-slot         { height: 180px; }
 
 /* The ad picture and its popup are styled in adfeature.css. */
@@ -156,9 +155,6 @@
         font-size: 11px;
         letter-spacing: 0.5px; /* keeps it on one line at the bigger size */
     }
-    #songname {
-        width: 125px;
-    }
 }
 
 /* ===================================================================
@@ -166,7 +162,7 @@
  *   Main column: Welcome, marquee, Blog, Random box, banner, Projects
  *   Side menu: its own copies of Total Visitors + Time and the Ad box
  *   (the .mobile-only boxes after Bit in index.html).
- *   The left column (avatar, Status, etc.) isn't shown on mobile.
+ *   The left column (avatar, etc.) isn't shown on mobile.
  * =================================================================== */
 @media screen and (max-width: 920px) {
     #lefttd {

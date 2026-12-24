@@ -869,7 +869,6 @@ if (n) {
 }
 
 // currently listening
-var playing = false;
 var relativeTimePeriods = [
   [31536000, "year"],
   [2419200, "month"],
@@ -915,89 +914,6 @@ function relativeTime(date, period, short) {
   }
   return "Just now";
 }
-const lastfmUser = "antolvs";
-const apiKey = "fab852d2043a8f45bd062b49feaf62d0";
-
-function fetchListen() {
-  fetch(
-    `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${lastfmUser}&api_key=${apiKey}&format=json&limit=1`,
-    { headers: { "Cache-Control": "no-cache" } }
-  )
-    .then(function (res) {
-      return res.json();
-    })
-    .then(function (data) {
-      const track = data.recenttracks.track[0];
-      const nowplaying = !!(track["@attr"] && track["@attr"].nowplaying === "true");
-
-      const i = {
-        nowplaying: nowplaying,
-        name: track.name || null,
-        artist: track.artist ? track.artist["#text"] : null,
-        url: track.url || null,
-        image: track.image && track.image[2] ? track.image[2]["#text"] : null, // large size
-        playedAt: !nowplaying && track.date ? new Date(track.date.uts * 1000).toISOString() : null,
-      };
-
-      if (i.nowplaying) {
-        playing = true;
-        document.getElementById("pulser").className = "blob";
-        document.getElementById("currentlylistening").innerText = "Current song:";
-        document.getElementById("currentlylistening").textContent = "Current song:";
-        document.getElementById("status").innerText = "Online!";
-        document.getElementById("status").textContent = "Online!";
-        document.getElementById("status").style.color = "lime";
-        document.getElementById("status").style.textShadow =
-          "rgb(4 255 214 / 0%) 0px 0px 10px, rgb(0 255 236 / 17%) 0px 0px 20px, rgb(2 230 0 / 17%) 0px 0px 30px, rgb(0 230 178 / 0%) 0px 0px 40px, rgb(0 230 27 / 24%) 0px 0px 50px, rgb(0 230 178 / 0%) 0px 0px 60px, rgb(0 230 122 / 0%) 0px 0px 70px";
-        document.getElementById("lastplayed").innerText = "";
-        document.getElementById("lastplayed").textContent = "";
-      } else {
-        playing = false;
-        document.getElementById("pulser").className = "inblob";
-        document.getElementById("currentlylistening").innerText = "Last song:";
-        document.getElementById("currentlylistening").textContent = "Last song:";
-        document.getElementById("status").innerText = "";
-        document.getElementById("status").textcontent = "";
-        if (i.playedAt != null) {
-          document.getElementById("lastplayed").innerText = "Played ".concat(relativeTime(new Date(i.playedAt)));
-          document.getElementById("lastplayed").textContent = "Played ".concat(relativeTime(new Date(i.playedAt)));
-        } else {
-          document.getElementById("lastplayed").innerText = "";
-          document.getElementById("lastplayed").textContent = "";
-        }
-      }
-      if (i.url) document.getElementById("songlink").href = i.url;
-      else document.getElementById("songlink").href = "#";
-      if (i.image) document.getElementById("albumcover").src = i.image;
-      else document.getElementById("albumcover").src = "/images/defaultmusic.jpg";
-      var songname = document.getElementById("songname");
-      if (i.name) {
-        songname.innerText = i.name;
-        songname.textContent = i.name;
-        if (i.name.length > 11 && songname.tagName === "SPAN")
-          songname.outerHTML = songname.outerHTML.replace(/<span(.*?)/g, "<marquee$1");
-        if (i.name.length <= 11 && songname.tagName === "MARQUEE")
-          songname.outerHTML = songname.outerHTML.replace(/<marquee(.*?)/g, "<span$1");
-      } else {
-        songname.innerText = "Undefined";
-        songname.textContent = "Undefined";
-        if (songname.tagName === "MARQUEE")
-          songname.outerHTML = songname.outerHTML.replace(/<marquee(.*?)/g, "<span$1");
-      }
-      if (i.artist) {
-        document.getElementById("artist").innerText = i.artist;
-        document.getElementById("artist").textContent = i.artist;
-      } else {
-        document.getElementById("artist").innerText = "Unknown";
-        document.getElementById("artist").textContent = "Unknown";
-      }
-    })
-    .catch(function (err) {
-      console.error("Last.fm fetch failed:", err);
-    });
-}
-fetchListen();
-setInterval(fetchListen, 7525);
 
 // last tweet
 function getTweet() {
