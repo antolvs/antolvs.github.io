@@ -3,7 +3,7 @@
          {
              image: "antsresources/images/ads/maggiead.png",
              link: "https://maggiebradford.carrd.co/",
-             label: "Author Maggie Bradfor",
+             label: "Author Maggie Bradford",
              description: "A talented writer and author who specializes in stories of loving and caring.",
          },
     ];
