@@ -73,36 +73,26 @@
     }
 
     var lastFocus = null;
+    var hideTimer = null;
+    var FADE_MS = 400; // keep in sync with the transition in adfeature.css
 
+    // The whole popup fades in and out with everything already in place.
     function openAd(smallImg, opener) {
         lastFocus = opener;
+        clearTimeout(hideTimer);
         modal.hidden = false;
         lockScroll();
-
-        // zoom
-        var from = smallImg.getBoundingClientRect();
-        var to = mImg.getBoundingClientRect();
-        if (from.width && to.width) {
-            mImg.style.transition = "none";
-            mImg.style.transformOrigin = "top left";
-            mImg.style.transform = "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + (from.width / to.width) + ")";
-            mImg.getBoundingClientRect();
-            requestAnimationFrame(function () {
-                mImg.style.transition = "transform .3s ease";
-                mImg.style.transform = "";
-            });
-        }
+        modal.getBoundingClientRect(); // let the browser place it before fading in
         modal.classList.add("ad-open");
         closeBtn.focus();
     }
 
     function closeAd() {
-        if (modal.hidden) return;
-        modal.hidden = true;
+        if (modal.hidden || !modal.classList.contains("ad-open")) return;
         modal.classList.remove("ad-open");
-        mImg.style.transform = "";
         unlockScroll();
         if (lastFocus) lastFocus.focus();
+        hideTimer = setTimeout(function () { modal.hidden = true; }, FADE_MS);
     }
     closeBtn.addEventListener("click", closeAd);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeAd(); });

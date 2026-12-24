@@ -42,9 +42,10 @@
     padding: 20px;
     background: rgba(0, 0, 0, 0.88);
     opacity: 0;
-    transition: opacity .2s ease;
+    transition: opacity .4s ease; /* the fade; keep in sync with FADE_MS in adfeature.js */
+    pointer-events: none;        /* not clickable while fading out */
 }
-.ad-modal.ad-open { opacity: 1; }
+.ad-modal.ad-open { opacity: 1; pointer-events: auto; }
 .ad-modal[hidden] { display: none; }
 
 .ad-modal-card {
