@@ -10,7 +10,7 @@
             image: "antsresources/images/ads/daviad.png",
             link: "https://msha.ke/davionnemusic",
             label: "DaVionne Music",
-            description: "3x grammy nominated RnB artist. Davi makes beautiful music, check out her latest single \"Can't Do It\" now!"
+            description: "3x Grammy-nominated RnB artist. Davi makes beautiful music, check out her latest single \"Can't Do It\" now!"
          },
          {
             image: "antsresources/images/ads/chloead.png",
